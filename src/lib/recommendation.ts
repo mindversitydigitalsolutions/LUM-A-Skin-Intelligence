@@ -75,10 +75,10 @@ function pick(
   concerns: Concern[],
   sensitive: boolean,
   exclude: Product[] = [],
-) {
+): Product {
   return PRODUCTS.filter((p) => p.step === step && !exclude.includes(p)).sort(
     (a, b) => score(b, skinType, concerns, sensitive) - score(a, skinType, concerns, sensitive),
-  )[0];
+  )[0] as Product;
 }
 
 export function buildProfile(answers: Answers): SkinProfile {
