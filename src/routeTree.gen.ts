@@ -10,7 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AssessmentRouteImport } from './routes/assessment'
+import { Route as ResultsRouteImport } from './routes/results'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as SkinIntelligenceRouteImport } from './routes/skin-intelligence'
 import { Route as ProductHandleRouteImport } from './routes/product.$handle'
 
 const IndexRoute = IndexRouteImport.update({
@@ -18,9 +21,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AssessmentRoute = AssessmentRouteImport.update({
+  id: '/assessment',
+  path: '/assessment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResultsRoute = ResultsRouteImport.update({
+  id: '/results',
+  path: '/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkinIntelligenceRoute = SkinIntelligenceRouteImport.update({
+  id: '/skin-intelligence',
+  path: '/skin-intelligence',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductHandleRoute = ProductHandleRouteImport.update({
@@ -31,31 +49,62 @@ const ProductHandleRoute = ProductHandleRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/assessment': typeof AssessmentRoute
+  '/results': typeof ResultsRoute
   '/shop': typeof ShopRoute
+  '/skin-intelligence': typeof SkinIntelligenceRoute
   '/product/$handle': typeof ProductHandleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/assessment': typeof AssessmentRoute
+  '/results': typeof ResultsRoute
   '/shop': typeof ShopRoute
+  '/skin-intelligence': typeof SkinIntelligenceRoute
   '/product/$handle': typeof ProductHandleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/assessment': typeof AssessmentRoute
+  '/results': typeof ResultsRoute
   '/shop': typeof ShopRoute
+  '/skin-intelligence': typeof SkinIntelligenceRoute
   '/product/$handle': typeof ProductHandleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/shop' | '/product/$handle'
+  fullPaths:
+    | '/'
+    | '/assessment'
+    | '/results'
+    | '/shop'
+    | '/skin-intelligence'
+    | '/product/$handle'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/shop' | '/product/$handle'
-  id: '__root__' | '/' | '/shop' | '/product/$handle'
+  to:
+    | '/'
+    | '/assessment'
+    | '/results'
+    | '/shop'
+    | '/skin-intelligence'
+    | '/product/$handle'
+  id:
+    | '__root__'
+    | '/'
+    | '/assessment'
+    | '/results'
+    | '/shop'
+    | '/skin-intelligence'
+    | '/product/$handle'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AssessmentRoute: typeof AssessmentRoute
+  ResultsRoute: typeof ResultsRoute
   ShopRoute: typeof ShopRoute
+  SkinIntelligenceRoute: typeof SkinIntelligenceRoute
   ProductHandleRoute: typeof ProductHandleRoute
 }
 
@@ -68,11 +117,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/assessment': {
+      id: '/assessment'
+      path: '/assessment'
+      fullPath: '/assessment'
+      preLoaderRoute: typeof AssessmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/results': {
+      id: '/results'
+      path: '/results'
+      fullPath: '/results'
+      preLoaderRoute: typeof ResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop': {
       id: '/shop'
       path: '/shop'
       fullPath: '/shop'
       preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skin-intelligence': {
+      id: '/skin-intelligence'
+      path: '/skin-intelligence'
+      fullPath: '/skin-intelligence'
+      preLoaderRoute: typeof SkinIntelligenceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/product/$handle': {
@@ -87,7 +157,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AssessmentRoute: AssessmentRoute,
+  ResultsRoute: ResultsRoute,
   ShopRoute: ShopRoute,
+  SkinIntelligenceRoute: SkinIntelligenceRoute,
   ProductHandleRoute: ProductHandleRoute,
 }
 export const routeTree = rootRouteImport
